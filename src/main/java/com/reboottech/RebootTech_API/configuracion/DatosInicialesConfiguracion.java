@@ -183,6 +183,15 @@ public class DatosInicialesConfiguracion {
             ReparacionRepositorio reparacionRepositorio) {
 
         registrarReparacion(reparacionRepositorio, new Reparacion(
+                "RT-001", "72345678", "PC de escritorio",
+                "Lenovo", "ThinkCentre M70", null, null,
+                "El equipo presenta lentitud.",
+                "El cliente solicita revisar el almacenamiento.",
+                "2026-11-02", "En espera", null,
+                null, null, null, null
+        ));
+
+        registrarReparacion(reparacionRepositorio, new Reparacion(
                 "RT-002", "72345678", "PC de escritorio",
                 "Lenovo", "ThinkCentre M70", null, null,
                 "El equipo presenta lentitud.",
