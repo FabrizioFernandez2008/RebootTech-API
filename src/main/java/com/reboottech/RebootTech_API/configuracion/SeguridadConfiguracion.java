@@ -87,7 +87,8 @@ public class SeguridadConfiguracion {
                 .requestMatchers(
                     HttpMethod.PATCH,
                     "/api/reparaciones/*/confirmar",
-                    "/api/reparaciones/*/terminar"
+                    "/api/reparaciones/*/terminar",
+                    "/api/reparaciones/*/cancelar"
                 ).hasRole("RECEPCIONISTA")
 
                 .requestMatchers(

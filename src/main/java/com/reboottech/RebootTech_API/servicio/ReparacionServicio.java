@@ -331,6 +331,25 @@ public class ReparacionServicio {
         return reparacionRepositorio.save(reparacion);
     }
 
+    public Reparacion cancelarReparacion(String codigo) {
+        Reparacion reparacion = obtenerPorCodigo(codigo);
+
+        if (!"En espera".equals(reparacion.getEstado())) {
+                throw new ReglaNegocioException(
+                        "Solo se pueden cancelar reparaciones que estén en espera.");
+        }
+
+        if (reparacion.getDiagnostico() != null
+                && !reparacion.getDiagnostico().isBlank()) {
+                throw new ReglaNegocioException(
+                        "No se puede cancelar una reparación que ya tiene diagnóstico.");
+        }
+
+        reparacion.setEstado("Cancelado");
+
+        return reparacionRepositorio.save(reparacion);
+    }
+
     public long contarSolicitudesRegistradas(String inicio, String fin) {
         LocalDate fechaInicio = validarRangoFechas(inicio, fin);
         LocalDate fechaFin = LocalDate.parse(fin);

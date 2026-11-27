@@ -251,6 +251,16 @@ public class ReparacionControlador {
         return ResponseEntity.ok(convertirARespuesta(reparacion));
     }
 
+    @PatchMapping("/{codigo}/cancelar")
+        public ResponseEntity<ReparacionRespuestaDTO> cancelarReparacion(
+                @PathVariable String codigo) {
+
+        Reparacion reparacion =
+                reparacionServicio.cancelarReparacion(codigo);
+
+        return ResponseEntity.ok(convertirARespuesta(reparacion));
+    }
+
     @GetMapping("/estadisticas/registradas")
     public ResponseEntity<Long> contarRegistradas(
             @RequestParam String inicio,
